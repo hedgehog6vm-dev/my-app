@@ -88,42 +88,6 @@ const audiolist_uta = [
   { label: "アラ○・○ックマン", file: "sounds/uta/uta9_ア○ン・○ックマン.mp3"}
 ];
 
-// ガチャ用画像ファイルの対応表
-const imagelist_hawk = [
-  { label: "hawk_1", file: "images/hawk/hawk_1.jpg"},
-  { label: "hawk_2", file: "images/hawk/hawk_2.jpg"},
-  { label: "hawk_3", file: "images/hawk/hawk_3.jpg"},
-  { label: "hawk_4", file: "images/hawk/hawk_4.jpg"},
-  { label: "hawk_5", file: "images/hawk/hawk_5.jpg"},
-  { label: "hawk_6", file: "images/hawk/hawk_6.jpg"},
-  { label: "hawk_7", file: "images/hawk/hawk_7.jpg"}
-];
-
-const imagelist_garth = [
-  { label: "garth_1", file: "images/garth/garth_1.jpg"},
-  { label: "garth_2", file: "images/garth/garth_2.jpg"},
-  { label: "garth_3", file: "images/garth/garth_3.jpg"},
-  { label: "garth_4", file: "images/garth/garth_4.jpg"},
-  { label: "garth_5", file: "images/garth/garth_5.jpg"}
-];
-
-const imagelist_yoshiki = [
-  { label: "yoshiki_1", file: "images/yoshiki/yoshiki_1.jpg"},
-  { label: "yoshiki_2", file: "images/yoshiki/yoshiki_2.jpg"},
-  { label: "yoshiki_3", file: "images/yoshiki/yoshiki_3.jpg"},
-  { label: "yoshiki_4", file: "images/yoshiki/yoshiki_4.jpg"},
-  { label: "yoshiki_5", file: "images/yoshiki/yoshiki_5.jpg"},
-  { label: "yoshiki_6", file: "images/yoshiki/yoshiki_6.jpg"}
-];
-
-const imagelist_uta = [
-  { label: "uta_1", file: "images/uta/uta_1.jpg"},
-  { label: "uta_2", file: "images/uta/uta_2.jpg"},
-  { label: "uta_3", file: "images/uta/uta_3.jpg"},
-  { label: "uta_4", file: "images/uta/uta_4.jpg"},
-  { label: "uta_5", file: "images/uta/uta_5.jpg"}
-];
-
 //ボタンを格納する場所
 const container = document.getElementById("audioButtons");
 
@@ -223,64 +187,39 @@ document.addEventListener("touchend", () => {
 
 ///////////////////////////////////
 
-const characters = [
+const categories = [
   {
-    name: "ホーク",
-    sounds: audiolist_hawk,
-    images: imagelist_hawk
+    title: "ホーク",
+    sounds: audiolist_hawk
   },
   {
-    name: "柳下",
-    sounds: audiolist_garth,
-    images: imagelist_garth
+    title: "柳下",
+    sounds: audiolist_garth
   },
   {
-    name: "ヨシキ",
-    sounds: audiolist_yoshiki,
-    images: imagelist_yoshiki
+    title: "ヨシキ",
+    sounds: audiolist_yoshiki
   },
   {
-    name: "宇多丸",
-    sounds: audiolist_uta,
-    images: imagelist_uta
+    title: "宇多丸",
+    sounds: audiolist_uta
   }
 ];
 
 const pages = document.getElementById("pages");
-let scrollTimeout;
 
-pages.addEventListener("scroll", () => {
-
-  clearTimeout(scrollTimeout);
-
-  scrollTimeout = setTimeout(() => {
-
-    const index = Math.round(
-      pages.scrollLeft / window.innerWidth
-    );
-
-    document.querySelectorAll(".button").forEach(btn=>{
-      btn.classList.remove("active");
-    });
-
-    document.querySelectorAll(".button")[index]
-      ?.classList.add("active");
-  }, 100);
-
-});
-
-characters.forEach(character => {
+categories.forEach(category => {
 
   const page = document.createElement("div");
   page.className = "page";
 
   const title = document.createElement("h2");
-  title.textContent = character.title;
+  title.textContent = category.title;
 
   const grid = document.createElement("div");
   grid.className = "button-grid";
 
-  character.sounds.forEach(item => {
+  category.sounds.forEach(item => {
 
     const button = document.createElement("button");
     button.className = "nes-btn is-primary";
@@ -309,82 +248,14 @@ characters.forEach(character => {
   pages.appendChild(page);
 });
 
-function goToPage(index, button){
-/*
+function goToPage(index){
+
   document.querySelectorAll(".page").forEach(page=>{
     page.scrollTop = 0;
   });
-
-  document.querySelectorAll(".button").forEach(btn=>{
-    btn.classList.remove("active");
-  });
-
-  button.classList.add("active");  
 
   document.getElementById("pages").scrollTo({
     left: window.innerWidth * index,
     behavior: "smooth"
   });
-  */
-
-
-  document.querySelectorAll(".button")
-    .forEach(btn=>btn.classList.remove("active"));
-
-  button.classList.add("active");
-
-  pages.scrollTo({
-    left: window.innerWidth * index,
-    behavior:"smooth"
-  });
-
-
 }
-
-
-const gachaButton =
-  document.getElementById("gacha-button");
-
-const gachaImage =
-  document.getElementById("gacha-image");
-
-gachaButton.addEventListener("click", () => {
-
-  const character =
-    characters[ Math.floor(Math.random() * characters.length)];
-
-  const image =
-    character.images[ Math.floor(Math.random() * character.images.length)];
-
-  gachaImage.src = image.file;
-  gachaImage.classList.remove("gacha-reveal");
-  void gachaImage.offsetWidth;
-  gachaImage.classList.add("gacha-reveal");
-  
-  const sound =
-    character.sounds[ Math.floor(Math.random() * character.sounds.length)];
-
-  new Audio(sound.file).play();
-});
-
-function resetGacha() {
-  document.getElementById("gacha-image").src =
-    "images/question.jpg";
-}
-
-function showMainPage(pageId){
-
-  document.querySelectorAll(".main-page")
-    .forEach(page => {
-      page.style.display = "none";
-    });
-
-  document.getElementById(pageId)
-    .style.display = "block";
-  
-    if(pageId === "gacha-page"){
-    resetGacha();
-  }
-}
-
-showMainPage("sound-page");
