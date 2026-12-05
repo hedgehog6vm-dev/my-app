@@ -46,7 +46,11 @@ const audiolist_hawk = [
   { label: "ヨクナイッ！ 単品", file: "sounds/hawk/hawk44_ヨクナイッ！ 単品.mp3"},
   { label: "良く生きる", file: "sounds/hawk/hawk45_良く生きる.mp3"},
   { label: "イイハナシダナー", file: "sounds/hawk/hawk46_イイハナシダナー.mp3"},
-  { label: "形変えてしまうゾ", file: "sounds/hawk/hawk47_形変えてしまうゾ.mp3"}
+  { label: "形変えてしまうゾ", file: "sounds/hawk/hawk47_形変えてしまうゾ.mp3"},
+  { label: "見てみな車が飛ぶゾ！", file: "sounds/hawk/hawk48_見てみな車が飛ぶゾ！.mp3"},
+  { label: "珍ぽこどっこいしょさん", file: "sounds/hawk/hawk49_珍ぽこどっこいしょさん.mp3"},
+  { label: "珍ぽこどっこいしょさん2", file: "sounds/hawk/hawk50_珍ぽこどっこいしょさん2.mp3"},
+  { label: "間抜けか", file: "sounds/hawk/hawk51_間抜けか.mp3"}
 ];
 
 const audiolist_garth = [
@@ -59,7 +63,8 @@ const audiolist_garth = [
   { label: "でっけーな", file: "sounds/garth/garth7_でっけーな.mp3"},
   { label: "ちょっと待てよ", file: "sounds/garth/garth8_ちょっと待てよ.mp3"},
   { label: "それ…楽しいんだ？", file: "sounds/garth/garth9_それ…楽しいんだ？.mp3"},
-  { label: "頭の悪い…笑", file: "sounds/garth/garth10_頭の悪い…笑.mp3"}
+  { label: "頭の悪い…笑", file: "sounds/garth/garth10_頭の悪い…笑.mp3"},
+  { label: "やめなさい", file: "sounds/garth/garth11_やめなさい.mp3"}
 ];
 
 const audiolist_yoshiki = [
